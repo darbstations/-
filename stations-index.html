@@ -1,0 +1,157 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درب · فهرس تحليلات المحطات</title>
+<style>
+:root{
+ --bg:#0a0f16;--panel:#111a25;--panel2:#16212f;--line:#243247;
+ --txt:#e9f1fa;--muted:#9db0c6;--sub:#6b7f97;
+ --acc:#4a90d9;--red:#e0574c;--amber:#e0a33e;--green:#37c98a;--blue:#4a90d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;padding:26px;max-width:1150px;margin:auto}
+.mono{font-family:'Consolas','Courier New',monospace}
+.kick{font-size:11px;letter-spacing:.3em;color:var(--sub);text-transform:uppercase}
+h1{font-size:27px;font-weight:800;margin:6px 0}
+h1 .sub{display:block;font-size:14px;color:var(--acc);font-weight:600;margin-top:4px}
+.top{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .l{font-size:11px;color:var(--sub)}
+.kpi .v{font-size:22px;font-weight:800;margin-top:4px}
+.kpi .u{font-size:11px;color:var(--muted);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--sub);font-size:11px;font-weight:600;white-space:nowrap}
+.mid{text-align:center}
+td.mid,th.mid{text-align:center}
+.tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap}
+.g{background:rgba(55,201,138,.16);color:var(--green)}
+.a{background:rgba(224,163,62,.16);color:var(--amber)}
+.b2{background:rgba(74,144,217,.16);color:var(--blue)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.note{font-size:11.5px;color:var(--sub);background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:16px}
+.foot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:11.5px;color:var(--sub)}
+.sec-h{font-size:15px;font-weight:700;margin:26px 0 10px;color:var(--amber)}
+@media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="top">
+ <div class="kick">Stations Intelligence Index · إدارة التسويق درب</div>
+ <h1>فهرس تحليلات المحطات<span class="sub">11 ملفاً: 10 تحليلات مواقع + تصور تعاقد مؤثر · منهجية موحدة (Site Intelligence + سيناريو مالي)</span></h1>
+ <div class="kpis">
+  <div class="kpi"><div class="l">مواقع محللة</div><div class="v">10</div><div class="u">من حائل شمالاً إلى الظبية جنوباً</div></div>
+  <div class="kpi"><div class="l">العرض الموحّد</div><div class="v">50 × 100</div><div class="u">ريال لأول 100 سيارة ≈ 11 ألف ريال تكلفة كلية</div></div>
+  <div class="kpi"><div class="l">مدى الاسترداد (أساسي)</div><div class="v">6–18 يوم</div><div class="u">حسب كثافة الموقع وخط أساسه</div></div>
+  <div class="kpi"><div class="l">المرجع المعايِر</div><div class="v" style="font-size:16px">مبيعات فعلية</div><div class="u">تقرير 50 محطة حتى 31/05/2026 + حملات محايل/القسوم/مكة</div></div>
+ </div>
+</div>
+
+<div class="sec-h">جدول الفهرس — كل المحطات بأرقامها الرئيسية (السيناريو الأساسي @هامش 0.25)</div>
+<table>
+ <tr>
+  <th>#</th><th>المحطة / الموقع</th><th>الملف</th><th class="mid">الحالة</th>
+  <th class="mid">خط الأساس<br>(لتر/يوم)</th><th class="mid">إيراد إضافي<br>3 أشهر</th><th class="mid">ROI</th><th class="mid">استرداد</th>
+  <th>المرجع المعايِر</th>
+ </tr>
+ <tr>
+  <td>1</td><td><b>العريفي — حائل</b><br><small style="color:var(--sub)">شارع فهد العلي العريفي · النقرة · HA043</small></td>
+  <td><a href="hail-station-location-analysis.html">hail-station-location-analysis</a></td>
+  <td class="mid"><span class="tag b2">قائمة — إعادة إطلاق</span></td>
+  <td class="mid mono">8,093 فعلي</td><td class="mid mono">~567K</td><td class="mid mono">5.1×</td><td class="mid mono">~18 يوم</td>
+  <td>مبيعاتها الفعلية (ديس 25–مايو 26) — التقاط ~4–5% فقط</td>
+ </tr>
+ <tr>
+  <td>2</td><td><b>تصور المؤثر — العريفي</b><br><small style="color:var(--sub)">«سناب برزان» · 30 ريال × 40 سيارة × 4 تفعيلات</small></td>
+  <td><a href="arifi-influencer-campaign-scenario.html">arifi-influencer-campaign-scenario</a></td>
+  <td class="mid"><span class="tag a">تعاقد مساند</span></td>
+  <td class="mid mono">—</td><td class="mid mono">تعادل +2.6%</td><td class="mid mono">1.0×*</td><td class="mid mono">شهر تجريبي</td>
+  <td>كوبونات 4,800 ريال — أجر المؤثر يُثبّت قبل التوقيع</td>
+ </tr>
+ <tr>
+  <td>3</td><td><b>خميس مشيط</b><br><small style="color:var(--sub)">التوسّع الشمالي (ضمك) · عسير</small></td>
+  <td><a href="khamis-station-location-analysis.html">khamis-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة</span></td>
+  <td class="mid mono">6K→10K</td><td class="mid mono">~1.45M</td><td class="mid mono">14.7×</td><td class="mid mono">~6 أيام</td>
+  <td>محايل عسير ×9 (72K→660K لتر) — نفس المنطقة</td>
+ </tr>
+ <tr>
+  <td>4</td><td><b>جازان — الملك فهد</b><br><small style="color:var(--sub)">شمال جيزان (المحمدية/الرحاب)</small></td>
+  <td><a href="jazan-station-location-analysis.html">jazan-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة</span></td>
+  <td class="mid mono">7K→11K</td><td class="mid mono">~1.45M</td><td class="mid mono">14.7×</td><td class="mid mono">~6 أيام</td>
+  <td>عنقود جازان الخمس: كرنيش 23.2K · صبيا 17.1K · القسوم ×3.6</td>
+ </tr>
+ <tr>
+  <td>5</td><td><b>جدة — الملك عبدالعزيز</b><br><small style="color:var(--sub)">الشمال (المرجان/النهضة → أبحر)</small></td>
+  <td><a href="jeddah-station-location-analysis.html">jeddah-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة</span></td>
+  <td class="mid mono">9K→15K</td><td class="mid mono">~1.32M</td><td class="mid mono">13.3×</td><td class="mid mono">~6 أيام</td>
+  <td>النسيم 45.2K (أقوى الشبكة) · الاجاويد 19.4K</td>
+ </tr>
+ <tr>
+  <td>6</td><td><b>مكة — شارع الستين</b><br><small style="color:var(--sub)">النزهة/الرصيفة · ~2–4 كم من الحرم</small></td>
+  <td><a href="makkah-station-location-analysis.html">makkah-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة</span></td>
+  <td class="mid mono">8K→14K</td><td class="mid mono">~1.32M</td><td class="mid mono">13.3×</td><td class="mid mono">~6 أيام</td>
+  <td>الجوار المباشر: الرصيفة 24.7K · بطحاء قريش 26.1K · العمرة 101K</td>
+ </tr>
+ <tr>
+  <td>7</td><td><b>الطائف — الأزوري</b><br><small style="color:var(--sub)">نطاق الحوية (شمال الطائف) · محور المطار/الرياض</small></td>
+  <td><a href="taif-azouri-station-location-analysis.html">taif-azouri-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة</span></td>
+  <td class="mid mono">7K→11K</td><td class="mid mono">~1.45M</td><td class="mid mono">14.7×</td><td class="mid mono">~6 أيام</td>
+  <td>عنقود الطائف التسع (10K–76K) — هدف بمدى السواط/الجمعية</td>
+ </tr>
+ <tr>
+  <td>8</td><td><b>الظبية — صبيا</b><br><small style="color:var(--sub)">الطريق الدولي جازان↔صبيا · + بيرسونا وأفضل الشرائح</small></td>
+  <td><a href="dhabya-station-location-analysis.html">dhabya-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة — بلدة</span></td>
+  <td class="mid mono">5K→8K</td><td class="mid mono">~1.10M</td><td class="mid mono">10.9×</td><td class="mid mono">~8 أيام</td>
+  <td>صبيا/القسوم/نخلان (14.6–17.1K) — مع ضابط تداخل الشقيقات</td>
+ </tr>
+ <tr>
+  <td>9</td><td><b>الأحساء — محاسن</b><br><small style="color:var(--sub)">قلب الأحساء الجديد · بين المبرز والهفوف</small></td>
+  <td><a href="ahsa-station-location-analysis.html">ahsa-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة — أول محطة بالمحافظة</span></td>
+  <td class="mid mono">7K→11K</td><td class="mid mono">~1.45M</td><td class="mid mono">14.7×</td><td class="mid mono">~6 أيام</td>
+  <td>الخبر 16.8K (مرجع الشرقية) — سوق مليوني مفتوح</td>
+ </tr>
+ <tr>
+  <td>10</td><td><b>بيشة — الأمير سلطان</b><br><small style="color:var(--sub)">جنوب المدينة · عسير · <b>JA141</b></small></td>
+  <td><a href="bisha-station-location-analysis.html">bisha-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة — أول محطة بالمحافظة</span></td>
+  <td class="mid mono">6K→9K</td><td class="mid mono">~1.23M</td><td class="mid mono">12.3×</td><td class="mid mono">~7 أيام</td>
+  <td>محايل عسير 21.3K — أنقى استنساخ لمعادلتها</td>
+ </tr>
+ <tr>
+  <td>11</td><td><b>جدة — الصفا</b><br><small style="color:var(--sub)">قلب شمال جدة الكثيف — الأحدث</small></td>
+  <td><a href="jeddah-safa-station-location-analysis.html">jeddah-safa-station-location-analysis</a></td>
+  <td class="mid"><span class="tag g">جديدة</span></td>
+  <td class="mid mono">9K→15K</td><td class="mid mono">~1.32M</td><td class="mid mono">13.3×</td><td class="mid mono">~6 أيام</td>
+  <td>النسيم 45.2K في الجوار الشرقي المباشر — مع ضابط تداخل</td>
+ </tr>
+</table>
+
+<div class="note"><b>قراءة الفهرس:</b> الأرقام كلها للسيناريو الأساسي بالعرض الموحّد (50 ريالاً × أول 100 سيارة ≈ 11 ألف ريال تكلفة كلية، سعر لتر مدمج 2.10، هامش افتراضي 0.25 ر/لتر) وتُعاير على أول أسبوع فعلي بعد كل إطلاق. (*) تصور المؤثر حملة وعي: تعادله المالي عند +2.6% حجماً مستداماً، وقيمته الأساسية الوصول (~270 ألف مشاهدة) وقاعدة الأرقام. <b>الثوابت عبر كل الملفات:</b> المسح الميداني للمنافسين شرط إطلاق · التقاط جوال المستفيد شرط كل عرض · قياس تداخل الشقيقات حيث توجد (الظبية، الصفا، مكة) · التوقيت الموسمي لكل منطقة (شتاء حائل وجازان، صيف الطائف وعسير، مواسم مكة).</div>
+
+<div class="sec-h">أعلى ثلاث فرص بحسب التحليلات (للترتيب الزمني للتنفيذ)</div>
+<table>
+ <tr><th>الأولوية</th><th>المحطة</th><th>لماذا</th></tr>
+ <tr><td class="mid">🥇</td><td><b>جدة الصفا / مكة الستين</b></td><td>أثقل كثافة جمهور + أقرب برهان مبيعات بالشبكة (النسيم 45K، العمرة 101K في الجوار المباشر) — استرداد ~6 أيام وقيمة كل نقطة حصة أضعاف غيرها</td></tr>
+ <tr><td class="mid">🥈</td><td><b>الأحساء / بيشة</b></td><td>أول محطة بمحافظة كاملة: صفر تداخل داخلي، وكل لتر صافٍ للشبكة + تأسيس قاعدة عملاء لتوسع لاحق</td></tr>
+ <tr><td class="mid">🥉</td><td><b>العريفي حائل (إعادة إطلاق)</b></td><td>الفجوة مقاسة بالبيانات لا بالتقدير: التقاط 4–5% فقط من نطاق يولّد 4–6 آلاف تعبئة يومياً — ونافذة التنفيذ المثلى مع الموسم الشتوي</td></tr>
+</table>
+
+<div class="foot">
+ <b>مصدر الملفات الدائم:</b> فرع <span class="mono">claude/hail-station-location-analysis-0947sa</span> في مستودع <span class="mono">darbstations/-</span> على GitHub — الروابط أعلاه تعمل عند فتح الملفات من نفس المجلد (محلياً أو من الفرع). المنهجية الموحدة: الهيئة العامة للإحصاء (تعداد 2022) · تقرير المبيعات اليومية درب حتى 31/05/2026 · حملات محايل/القسوم/مكة كمراجع معايِرة · مصادر محلية موثقة داخل كل ملف.
+ <br><br>درب | إدارة التسويق · فهرس تحليلات المحطات — محدَّث حتى تحليل جدة الصفا
+</div>
+
+</body>
+</html>
