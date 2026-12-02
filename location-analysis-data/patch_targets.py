@@ -29,7 +29,7 @@ for code, tabs in oc.items():
     st = DD.get(code)
     act = list(act0)
     lit = [False]*12
-    for mi in (6, 7, 8):  # Jul, Aug, Sep
+    for mi in (6, 7, 8, 10):  # Jul, Aug, Sep, Nov
         if act[mi] is None and st:
             mo = st['monthly'].get(f'2026-{mi+1:02d}')
             v = (mo or {}).get('volume')
@@ -150,7 +150,7 @@ for code, tabs in oc.items():
     if any(lit):
         dn0 = out.find('<div class="dnote">', out.find('</tbody>', out.find('جدول المستهدفات')))
         dn1 = out.find('</div>', dn0)
-        clause = ' فعلي <b>يوليو → سبتمبر</b> المعلَّم † مأخوذ من لترات مبيعات المحطة الفعلية (التقرير الشبكي يناير–سبتمبر 2026)، لا من ملف الموازنة.'
+        clause = ' فعلي <b>يوليو–سبتمبر ونوفمبر</b> المعلَّم † مأخوذ من لترات مبيعات المحطة الفعلية، لا من ملف الموازنة؛ أكتوبر فجوة حتى وصول ملفاته.'
         if clause not in out:
             out = out[:dn1] + clause + out[dn1:]
     tabs['targets'] = out

@@ -1306,7 +1306,7 @@ def daily_body(a):
       <div class="kpi"><div class="kl">أفضل يوم</div><div class="kv">{n0(best['rev'])} <small>ر.س</small></div><div class="kn">{best['date']} ({wd(best['date'])})</div></div>
       <div class="kpi"><div class="kl">أدنى يوم</div><div class="kv">{n0(worst['rev'])} <small>ر.س</small></div><div class="kn">{worst['date']} ({wd(worst['date'])})</div></div>
       <div class="kpi"><div class="kl">آخر 30 يومًا مقابل ما قبلها</div><div class="kv">{trend or '—'}</div><div class="kn">على متوسط الإيراد اليومي</div></div>
-      <div class="kpi"><div class="kl">التذبذب اليومي</div><div class="kv">{m['cv']*100:.0f}٪ <small>CV</small></div><div class="kn">أقل = أكثر استقرارًا</div></div>
+      <div class="kpi"><div class="kl">التذبذب اليومي</div><div class="kv">{f"{m['cv']*100:.0f}٪" if m.get('cv') is not None else '—'} <small>CV</small></div><div class="kn">{'أقل = أكثر استقرارًا' if m.get('cv') is not None else 'يُحسب بعد توفر أيام كافية'}</div></div>
     </div>'''
     return f'''{kpis}
     <div class="chartbox"><h3>الإيراد اليومي عبر الفترة</h3><div class="cs">الخط الرمادي: القيم اليومية · الخط البرتقالي: متوسط متحرك 7 أيام</div>{daily_line_chart(daily)}</div>
