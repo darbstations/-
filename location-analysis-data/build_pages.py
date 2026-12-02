@@ -1158,8 +1158,9 @@ def month_cards(code, mm, keys):
           <span>زيارات/يوم <b>{n0(v['daily_avg_vis'])}</b></span>
           <span>فاتورة <b>{v['avg_invoice']:.0f}</b> ر.س</span>
           <span>لترات/يوم <b>{n0(litd) if litd else '—'}{litmark}</b></span>
-          <span>ذروة <b>{hr_ar(v['peak_vis_hour'])}</b></span>
+          <span>ذروة <b>{hr_ar(v['peak_vis_hour']) if v.get('peak_vis_hour') is not None else '—'}</b></span>
           <span>أيام مسجلة <b>{v['ndays']}</b></span>
+          {'<span>الإيراد <b>مقدَّر</b> من اللترات الفعلية</span>' if v.get('rev_est') else ''}
         </div>'''
         cand = ''.join(f'<span class="ckchip" onclick="this.classList.toggle(\'ck\')">{c}</span>' for c in CAND_CAUSES)
         out.append(f'''<details class="moan"><summary>
@@ -1196,10 +1197,11 @@ def monthly_body(a):
             mom = f'<span class="up">+{ch:.0f}٪</span>' if ch >= 0 else f'<span class="dn">{ch:.0f}٪</span>'
         prev_drev = v['daily_avg_rev']
         partial = ' <span class="tcode">(جزئي)</span>' if v['ndays'] < 26 else ''
+        if v.get('rev_est'): partial += ' <span class="tcode">(إيراد مقدَّر)</span>'
         vol = n0(v['volume']) if v.get('volume') else '—'
         rows += f'''<tr><td><b>{MONTH_AR.get(k,k)}</b>{partial}</td><td>{v['ndays']}</td><td>{n0(v['revenue'])}</td>
         <td>{n0(v['visits'])}</td><td>{vol}</td><td>{v['avg_invoice']:.0f}</td>
-        <td>{n0(v['daily_avg_rev'])}</td><td>{hr_ar(v['peak_vis_hour'])}</td><td>{mom or '—'}</td></tr>'''
+        <td>{n0(v['daily_avg_rev'])}</td><td>{hr_ar(v['peak_vis_hour']) if v.get('peak_vis_hour') is not None else '—'}</td><td>{mom or '—'}</td></tr>'''
     fuel_rows = ''
     for k in keys:
         fs = {f['fuel']: f['rev'] for f in mm[k].get('fuels', [])}
@@ -1226,7 +1228,7 @@ def monthly_body(a):
     '<div class="ntable"><div class="tscroll"><table>'
     '<thead><tr><th>الشهر</th><th>بنزين 91</th><th>بنزين 95</th><th>ديزل</th></tr></thead>'
     f'<tbody>{fuel_rows}</tbody></table></div></div>') if fuel_rows else ''}
-    <div class="dnote">(*) التغير محسوب على متوسط الإيراد اليومي لكل شهر لتحييد الأشهر الجزئية. المصدر: لوحة مبيعات درب وتقارير المبيعات الشهرية المزوّدة 2026.</div>
+    <div class="dnote">(*) التغير محسوب على متوسط الإيراد اليومي لكل شهر لتحييد الأشهر الجزئية. المصدر: لوحة مبيعات درب وتقارير المبيعات الشهرية المزوّدة 2026.{' لترات أكتوبر وزياراته وسلسلته اليومية فعلية من تقرير حركة المبيعات؛ إيراد أكتوبر مقدَّر بضرب اللترات في متوسط سعر مزيج المحطة (سبتمبر + نوفمبر) — لذلك يظهر موسومًا (إيراد مقدَّر).' if any(mm[k].get('rev_est') for k in keys) else ''}</div>
     {month_cards(code, mm, keys)}'''
 
 def daily_line_chart(daily):
