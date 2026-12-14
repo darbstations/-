@@ -212,12 +212,13 @@ const CROWS=[
  {k:'pkg',l:'نقاط شراء الباقة (لكل باقة)',src:'pkg'},{k:'nPkg',l:'عدد الباقات في الشهر',cnt:'pkg'},
  {k:'cmp',l:'نقاط المشاركة في الحملة (لكل مشاركة)',src:'cmp'},{k:'nCmp',l:'عدد المشاركات في الشهر',cnt:'cmp'},
  {k:'ref',l:'نقاط الإحالة (لكل إحالة)',src:'ref'},{k:'nRef',l:'عدد الإحالات في الشهر',cnt:'ref'}];
-const cv=(t,k)=>+((S.calc[t]||{})[k])||0;
+const CNT_KEYS=['nPkg','nCmp','nRef'];
+const cv=(t,k)=>{const v=(S.calc[t]||{})[k];if(CNT_KEYS.includes(k)&&(v===''||v==null))return 1;return +v||0;};
 const users=t=>{const u=(S.users||[])[t];return u==null||u===''?8333:+u||0;};
 function ctot(t){const base=cv(t,'base'),pkg=cv(t,'pkg')*cv(t,'nPkg'),cmp=cv(t,'cmp')*cv(t,'nCmp'),ref=cv(t,'ref')*cv(t,'nRef');return {base,pkg,cmp,ref,all:base+pkg+cmp+ref};}
 function renderCalc(){
   const cell=(r,t)=>{const v=(S.calc[t]||{})[r.k];
-    if(r.cnt)return `<td><input id="cl${r.k}${t}" data-cl="${r.k}" data-t="${t}" type="number" min="0" step="1" value="${v??''}" placeholder="0" style="max-width:150px"><div class="hint num" id="clh${r.k}${t}"></div></td>`;
+    if(r.cnt)return `<td><input id="cl${r.k}${t}" data-cl="${r.k}" data-t="${t}" type="number" min="0" step="1" value="${v??''}" placeholder="1" style="max-width:150px"><div class="hint num" id="clh${r.k}${t}"></div></td>`;
     const sv=(v===''||v==null||!pv())?'':+(+v*pv()).toFixed(4);
     return `<td><div class="pair"><label><span>نقاط</span><input id="cl${r.k}${t}" data-cl="${r.k}" data-t="${t}" type="number" min="0" step="10" value="${v??''}" placeholder="0"></label><label><span>ريال</span><input id="cs${r.k}${t}" data-cs="${r.k}" data-t="${t}" type="number" min="0" step="0.5" value="${sv}" placeholder="0"></label></div><div class="hint num" id="clh${r.k}${t}"></div></td>`;};
   $('calcTbl').innerHTML=`<table class="sumtbl"><thead><tr><th></th>${S.tiers.map((t,i)=>`<th><span class="dot" style="background:${tcol(i)}"></span><input id="tn${i}" data-tn="${i}" value="${esc(tname(i))}" aria-label="اسم الفئة" style="max-width:150px;font-weight:600"></th>`).join('')}</tr></thead><tbody>${CROWS.map(r=>`<tr${r.cnt?' class="cnt"':''}><td>${r.cnt?'<span class="hint">'+r.l+'</span>':r.l}${r.h?`<div class="hint">${r.h}</div>`:''}</td>${S.tiers.map((_,t)=>cell(r,t)).join('')}</tr>`).join('')}
