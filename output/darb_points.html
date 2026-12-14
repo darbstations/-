@@ -102,7 +102,7 @@ td.n b{font-weight:700}
   <section class="panel">
     <div class="sec-h"><h2>ما يجمعه العميل كل شهر</h2><span class="hint">من كل عملية، ورصيده المتراكم نهاية كل شهر</span></div>
     <div class="tbl" id="monTbl"></div>
-    <div class="sec-h" style="margin-top:16px"><h3>الرصيد نهاية كل شهر</h3><label class="f" style="display:flex;gap:6px;align-items:center">عدد الأشهر<input id="months" type="number" min="1" max="36" step="1" style="width:80px"></label></div>
+    <div class="sec-h" style="margin-top:16px"><h3>الرصيد نهاية كل شهر</h3><span class="hint">الرصيد = النقاط الأساسية + اللي يجمعه كل شهر × رقم الشهر (بدون صرف)</span><label class="f" style="display:flex;gap:6px;align-items:center">عدد الأشهر<input id="months" type="number" min="1" max="36" step="1" style="width:80px"></label></div>
     <div class="tbl" id="balTbl"></div>
   </section>
 
@@ -256,7 +256,7 @@ function updMonthly(){
     <tr><td>النقاط الأساسية<div class="hint">أول شهر بس</div></td>${T.map(x=>`<td class="n">${pr(x.base)}</td>`).join('')}</tr></tbody></table>`;
   const M=Math.max(1,Math.min(36,+S.months||12));
   $('balTbl').innerHTML=`<table class="sumtbl"><thead><tr><th>نهاية الشهر</th>${S.tiers.map((_,t)=>`<th class="tcol"><span class="dot" style="background:${tcol(t)}"></span>${esc(tname(t))}</th>`).join('')}</tr></thead><tbody>${
-    Array.from({length:M},(_,m)=>`<tr><td>الشهر ${m+1}</td>${T.map(x=>{const bal=x.base+(x.pkg+x.cmp+x.ref)*(m+1);return `<td class="n">${pr(bal)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+    Array.from({length:M},(_,m)=>`<tr><td>الشهر ${m+1}</td>${T.map(x=>{const mo=x.pkg+x.cmp+x.ref,bal=x.base+mo*(m+1);return `<td class="n">${pr(bal)}<div class="hint">${fmt0(x.base)} أساسية + ${fmt0(mo)} × ${m+1}</div><div class="hint">${m===0?(x.base?`أول شهر: الأساسية + ${fmt0(mo)}`:`أول شهر: ${fmt0(mo)}`):`+${fmt0(mo)} نقطة (+${sar(mo*pv())}) عن الشهر ${m}`}</div></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function calc(){updCalc();renderValue();updMonthly();}
 function renderAllCalc(){renderCalc();calc();}
