@@ -1,4 +1,4 @@
-<title>باقات درب</title>
+<title>باقات درب المعتمدة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap">
 <style>
@@ -93,11 +93,52 @@ table.prod{min-width:540px}
 .ptbl td{font-variant-numeric:tabular-nums}
 .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cv-top h1{font-size:26px}
+.cv-stn{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.cv-stn label.f{min-width:260px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start;border-top:4px solid var(--accent)}
+.pcard h2{font-size:19px}
+.pcard .tgt{font-size:12px;color:var(--ink2)}
+.pcard .desc{margin:0;color:var(--ink);white-space:pre-wrap}
+.pcard .desc.empty{color:var(--ink2);font-style:italic}
+.pcard .price{font-family:var(--display);font-size:34px;font-weight:700;line-height:1.1}
+.pcard .price small{font-size:15px;font-weight:500;color:var(--ink2)}
+.pcard .fuelrow{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:8px;padding:8px 12px;border-inline-start:3px solid var(--fuel)}
+.pcard .fuelrow b{font-family:var(--display);font-size:17px}
+.pcard ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pcard li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.pcard li .nm{display:flex;gap:7px;align-items:baseline;min-width:0}
+.pcard li .q{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard li .pt{color:var(--ink2);font-size:12px}
+.pcard li .vl{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.pcard .comp-h{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pcard .none{font-size:13px;color:var(--ink2)}
+.kdot{width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
+.cv-go{display:flex;justify-content:center;margin-top:18px}
+.cv-go button{font-size:15px;padding:11px 22px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
 @media (max-width:900px){.pkgs,.stn,.potential{grid-template-columns:1fr}}
 @media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:1fr 1fr}}
 </style>
 
-<div class="wrap">
+<div class="wrap" id="cardsView">
+  <header class="cv-top">
+    <div>
+      <h1>باقات درب المعتمدة</h1>
+      <p class="muted" style="margin:4px 0 0">تعريف كل باقة وقيمتها الكاملة والبنزين ومكوناتها، حسب المحطة.</p>
+    </div>
+    <div class="cv-stn">
+      <label class="f">المحطة<select id="cvStation"></select></label>
+    </div>
+  </header>
+  <div class="hint" id="cvNote"></div>
+  <section class="cards" id="cards"></section>
+  <div class="cv-go"><button class="pri" type="button" id="goCalc">افتح صفحة باقات درب التفاعلية</button></div>
+</div>
+<div class="wrap" id="calcView" hidden>
+  <div style="margin-bottom:10px"><button class="ghost" type="button" id="goCards">→ باقات درب المعتمدة</button></div>
   <header class="top">
     <div>
       <h1>باقات درب</h1>
@@ -386,7 +427,41 @@ $('xlsBtn').addEventListener('click',async()=>{
   try{await dl.save({filename:'باقات درب.xlsx',data:new Blob([buf])});toast(`تم تصدير باقات ${n} محطة`);}
   catch(e){const c=e&&e.code;toast(c==='declined'?'ما انحفظ الملف':c==='rate_limited'?'فيه نافذة حفظ مفتوحة، جرّب بعد شوي':c==='host_unavailable'?'التطبيق هذا ما يحفظ ملفات، افتح الصفحة في المتصفح':'تعذّر حفظ الملف');}
 });
+
+/* ---- approved packages cards ---- */
+const KCOL={wash:'var(--wash)',prod:'var(--prod)',vch:'var(--vch)',aff:'var(--aff)'};
+const KLBL={prod:'منتج',wash:'غسلة',vch:'قسيمة سوبرماركت',aff:'منتج خارجي'};
+function fillCvSelect(){
+  const saved=savedCodes();
+  const opt=s=>`<option value="${s.c}"${s.c===cur.c?' selected':''}>${esc(s.n||'بدون اسم')} — ${s.c}${s.r?' ('+esc(s.r)+')':''}</option>`;
+  const sv=STATIONS.filter(s=>saved.includes(s.c)), rest=STATIONS.filter(s=>!saved.includes(s.c));
+  $('cvStation').innerHTML=(sv.length?`<optgroup label="محطات فيها باقات محفوظة">${sv.map(opt).join('')}</optgroup>`:'')+`<optgroup label="${sv.length?'باقي المحطات':'المحطات'}">${rest.map(opt).join('')}</optgroup>`;
+}
+function renderCards(){
+  const c=cfg(cur);
+  $('cvNote').textContent=richness(store[cur.c])>0?'':'ما فيه باقات محفوظة لهذه المحطة بعد. تقدر تعبيها من صفحة باقات درب التفاعلية.';
+  $('cards').innerHTML=PK.map(pk=>{const p=c[pk.id];const items=(p.items||[]).filter(i=>(+i.qty||0)>0||(i.item||i.partner));
+    const disc=(p.disc||[]).filter(d=>d.rest||d.desc||+d.val);
+    const li=items.map(i=>{const k=i.kind||'prod';const nm=i.item||KLBL[k];const v=(+i.qty||0)*(+i.price||0);
+      return `<li><span class="nm"><span class="kdot" style="background:${KCOL[k]}"></span><span class="q">${fmt(+i.qty||0)} ×</span><span>${esc(nm)}${i.partner?` <span class="pt">· ${esc(i.partner)}</span>`:''}${k==='vch'||k==='aff'?` <span class="pt">· ${KLBL[k]}</span>`:''}</span></span><span class="vl">${v?sar(v):''}</span></li>`;}).join('')
+      +disc.map(d=>`<li><span class="nm"><span class="kdot" style="background:var(--disc)"></span><span class="q">${fmt(+d.uses||0)} ×</span><span>خصم ${esc(d.desc||'')}${d.rest?` <span class="pt">· ${esc(d.rest)}</span>`:''}</span></span><span class="vl">${+d.val?sar(+d.val)+' للمرة':''}</span></li>`).join('');
+    return `<article class="pcard">
+      <div><h2>${pk.name}</h2><div class="tgt">${pk.target}</div></div>
+      <p class="desc${p.desc?'':' empty'}">${p.desc?esc(p.desc):'لا توجد نبذة بعد'}</p>
+      <div><div class="tgt">قيمة الباقة كاملة</div><div class="price">${fmt2(+p.price||0)} <small>ر.س</small></div></div>
+      <div class="fuelrow"><span>قيمة البنزين</span><b>${sar(+p.fuel||0)}</b></div>
+      <div class="comp-h">مكونات الباقة</div>
+      ${li?`<ul>${li}</ul>`:'<div class="none">ما فيه مكونات مضافة غير البنزين</div>'}
+    </article>`;}).join('');
+}
+function showView(v){const cards=v!=='calc';$('cardsView').hidden=!cards;$('calcView').hidden=cards;try{localStorage.setItem('darbview',v)}catch(e){}
+  if(cards){fillCvSelect();renderCards();}else{$('q').value='';fillSelect();renderAll();} window.scrollTo(0,0);}
+$('cvStation').addEventListener('change',e=>{cur=STATIONS.find(s=>s.c===e.target.value);renderCards();});
+$('goCalc').addEventListener('click',()=>showView('calc'));
+$('goCards').addEventListener('click',()=>showView('cards'));
 let tt;function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200);}
 
 fillSelect(); renderAll();
+let _v='cards';try{_v=localStorage.getItem('darbview')||'cards'}catch(e){}
+showView(_v);
 </script>
