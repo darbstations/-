@@ -186,7 +186,8 @@ const STATIONS=[{"c":"MK007","n":"العمرة الجديدة","r":"مكة","v":
 const CATS=[['car','خدمات السيارات'],['rest','المطاعم'],['cafe','المقاهي'],['mkt','الماركت'],['oth','أخرى']];
 const PK=[
  {id:'ind',name:'باقة الأفراد',target:'السيارات الصغيرة',seg:'s',ad:'adS',def:{price:500,fuel:300}},
- {id:'big',name:'باقة الأفراد - سيارة كبيرة',target:'السيارات الكبيرة',seg:'f',ad:'adL',def:{price:500,fuel:300}}
+ {id:'big',name:'باقة الأفراد - سيارة كبيرة',target:'السيارات الكبيرة',seg:'f',ad:'adL',def:{price:500,fuel:300}},
+ {id:'fam',name:'باقة العائلات',target:'السيارات العائلية الكبيرة',seg:'f',ad:'adF',def:{price:500,fuel:300}}
 ];
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const fmt2=n=>(Math.round(n*100)/100).toLocaleString('en-US');
@@ -198,7 +199,7 @@ const WASH_TYPES=['غسيل خارجي','غسيل داخلي','غسيل داخل
 let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
 /* gather stations saved under any key this page has used on this link, keeping the fuller copy of each station */
-function richness(c){if(!c||typeof c!=='object')return 0;let n=0;['ind','big'].forEach(k=>{const p=c[k];if(!p)return;n+=(p.items||[]).length*3+(p.disc||[]).length*3+(p.desc?2:0)+((+p.price&&+p.price!==500)||(+p.fuel&&+p.fuel!==300)?1:0)+(+p.washN>0?3:0);});return n+((+c.adS||0)+(+c.adF||0)+(+c.adL||0)>0?1:0);}
+function richness(c){if(!c||typeof c!=='object')return 0;let n=0;['ind','big','fam'].forEach(k=>{const p=c[k];if(!p)return;n+=(p.items||[]).length*3+(p.disc||[]).length*3+(p.desc?2:0)+((+p.price&&+p.price!==500)||(+p.fuel&&+p.fuel!==300)?1:0)+(+p.washN>0?3:0);});return n+((+c.adS||0)+(+c.adF||0)+(+c.adL||0)>0?1:0);}
 try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k===KEY||!/^darb-pkg/.test(k))continue;const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&typeof o==='object'){Object.keys(o).forEach(c=>{if(richness(o[c])>richness(store[c]))store[c]=o[c];});}}localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 
@@ -452,7 +453,7 @@ function fillCvSelect(){
 function renderCards(){
   const c=cfg(cur);
   $('cvNote').textContent=richness(store[cur.c])>0?'':'ما فيه باقات محفوظة بعد. تقدر تعبيها من صفحة باقات درب التفاعلية.';
-  $('cards').innerHTML=PK.map(pk=>{const p=c[pk.id];const items=(p.items||[]).filter(i=>(+i.qty||0)>0||(i.item||i.partner));
+  $('cards').innerHTML=PK.filter(pk=>pk.id!=='fam').map(pk=>{const p=c[pk.id];const items=(p.items||[]).filter(i=>(+i.qty||0)>0||(i.item||i.partner));
     const r=calc(p);const disc=(p.disc||[]).filter(d=>d.rest||d.desc||+d.val);
     const li=items.map(i=>{const k=i.kind||'prod';const nm=i.item||KLBL[k];const v=(+i.qty||0)*(+i.price||0);
       return `<li><span class="nm"><span class="kdot" style="background:${KCOL[k]}"></span><span class="q">${fmt(+i.qty||0)} ×</span><span>${esc(nm)}${i.partner?` <span class="pt">· ${esc(i.partner)}</span>`:''}${k==='vch'||k==='aff'?` <span class="pt">· ${KLBL[k]}</span>`:''}</span></span><span class="vl"><span class="u"${+i.price?'':' style="color:var(--accent);font-weight:600"'}>${+i.price?sar(+i.price)+' للواحد':'بدون سعر، حدده في الحاسبة'}</span><b>${sar(v)}</b></span></li>`;}).join('')
