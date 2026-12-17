@@ -116,6 +116,9 @@ table.prod{min-width:540px}
 .pcard .comp-h{font-size:12.5px;font-weight:700;color:var(--ink2)}
 .pcard .none{font-size:13px;color:var(--ink2)}
 .kdot{width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
+.pcard .profit{display:flex;justify-content:space-between;align-items:center;border-radius:8px;padding:10px 12px;background:color-mix(in srgb,var(--wash) 14%,transparent);color:var(--wash);font-weight:600;margin-top:4px}
+.pcard .profit b{font-family:var(--display);font-size:20px}
+.pcard .profit.neg{background:color-mix(in srgb,#C0392B 14%,transparent);color:#C0392B}
 .cv-go{display:flex;justify-content:center;margin-top:18px}
 .cv-go button{font-size:15px;padding:11px 22px}
 @media (max-width:900px){.cards{grid-template-columns:1fr}}
@@ -127,10 +130,7 @@ table.prod{min-width:540px}
   <header class="cv-top">
     <div>
       <h1>باقات درب المعتمدة</h1>
-      <p class="muted" style="margin:4px 0 0">تعريف كل باقة وقيمتها الكاملة والبنزين ومكوناتها، حسب المحطة.</p>
-    </div>
-    <div class="cv-stn">
-      <label class="f">المحطة<select id="cvStation"></select></label>
+      <p class="muted" style="margin:4px 0 0">تعريف كل باقة وقيمتها الكاملة والبنزين ومكوناتها والربح منها.</p>
     </div>
   </header>
   <div class="hint" id="cvNote"></div>
@@ -439,9 +439,9 @@ function fillCvSelect(){
 }
 function renderCards(){
   const c=cfg(cur);
-  $('cvNote').textContent=richness(store[cur.c])>0?'':'ما فيه باقات محفوظة لهذه المحطة بعد. تقدر تعبيها من صفحة باقات درب التفاعلية.';
+  $('cvNote').textContent=richness(store[cur.c])>0?'':'ما فيه باقات محفوظة بعد. تقدر تعبيها من صفحة باقات درب التفاعلية.';
   $('cards').innerHTML=PK.map(pk=>{const p=c[pk.id];const items=(p.items||[]).filter(i=>(+i.qty||0)>0||(i.item||i.partner));
-    const disc=(p.disc||[]).filter(d=>d.rest||d.desc||+d.val);
+    const r=calc(p);const disc=(p.disc||[]).filter(d=>d.rest||d.desc||+d.val);
     const li=items.map(i=>{const k=i.kind||'prod';const nm=i.item||KLBL[k];const v=(+i.qty||0)*(+i.price||0);
       return `<li><span class="nm"><span class="kdot" style="background:${KCOL[k]}"></span><span class="q">${fmt(+i.qty||0)} ×</span><span>${esc(nm)}${i.partner?` <span class="pt">· ${esc(i.partner)}</span>`:''}${k==='vch'||k==='aff'?` <span class="pt">· ${KLBL[k]}</span>`:''}</span></span><span class="vl">${v?sar(v):''}</span></li>`;}).join('')
       +disc.map(d=>`<li><span class="nm"><span class="kdot" style="background:var(--disc)"></span><span class="q">${fmt(+d.uses||0)} ×</span><span>خصم ${esc(d.desc||'')}${d.rest?` <span class="pt">· ${esc(d.rest)}</span>`:''}</span></span><span class="vl">${+d.val?sar(+d.val)+' للمرة':''}</span></li>`).join('');
@@ -452,11 +452,12 @@ function renderCards(){
       <div class="fuelrow"><span>قيمة البنزين</span><b>${sar(+p.fuel||0)}</b></div>
       <div class="comp-h">مكونات الباقة</div>
       ${li?`<ul>${li}</ul>`:'<div class="none">ما فيه مكونات مضافة غير البنزين</div>'}
+      <div class="profit ${r.profit<0?'neg':''}"><span>${r.profit<0?'الخسارة من الباقة':'الربح من الباقة'}</span><b>${sar(Math.abs(r.profit))}</b></div>
+      <div class="tgt">سعر التكلفة ${sar(r.costPrice)} = البنزين ${sar(r.fuel)} + ما تدفعه درب ${sar(r.darb)}</div>
     </article>`;}).join('');
 }
 function showView(v){const cards=v!=='calc';$('cardsView').hidden=!cards;$('calcView').hidden=cards;try{localStorage.setItem('darbview',v)}catch(e){}
-  if(cards){fillCvSelect();renderCards();}else{$('q').value='';fillSelect();renderAll();} window.scrollTo(0,0);}
-$('cvStation').addEventListener('change',e=>{cur=STATIONS.find(s=>s.c===e.target.value);renderCards();});
+  if(cards){renderCards();}else{$('q').value='';fillSelect();renderAll();} window.scrollTo(0,0);}
 $('goCalc').addEventListener('click',()=>showView('calc'));
 $('goCards').addEventListener('click',()=>showView('cards'));
 let tt;function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200);}
