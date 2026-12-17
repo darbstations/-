@@ -211,6 +211,17 @@ function cfg(st){ if(!store[st.c]) store[st.c]=defaultsFor(st); const c=store[st
   PK.forEach(pk=>{const p=c[pk.id]; if(p&&p.washN!==undefined){ if(+p.washN>0) p.items.unshift({kind:'wash',partner:'',item:'غسيل',qty:+p.washN,price:+p.washC||0,cost:+p.washD||0}); delete p.washN; delete p.washC; delete p.washD; }});
   return c; }
 
+/* one-time fill: coffee 5 SAR and wash 10 SAR per unit in the individual packages, only where no price was set */
+(function(){let done=false;try{done=localStorage.getItem('darbfix-prices1')==='1'}catch(e){}
+  if(done)return; let n=0;
+  Object.keys(store).forEach(code=>{const c=store[code];if(!c||typeof c!=='object')return;
+    ['ind','big'].forEach(k=>{const p=c[k];if(!p)return;
+      if(p.washN!==undefined&&+p.washN>0&&!(+p.washC)){p.washC=10;n++;}
+      (p.items||[]).forEach(i=>{if(+i.price)return;const kind=i.kind||'prod',nm=String(i.item||'');
+        if(kind==='wash'||/غسيل|غسل/.test(nm)){i.price=10;n++;}
+        else if(/قهو|كوب|اكواب|أكواب|coffee/i.test(nm)){i.price=5;n++;}});});});
+  if(n)save(); try{localStorage.setItem('darbfix-prices1','1')}catch(e){}
+  window._priceFix=n;})();
 const savedCodes=()=>STATIONS.filter(st=>richness(store[st.c])>0).map(st=>st.c);
 let cur=STATIONS.find(s=>s.c===savedCodes()[0])||STATIONS.find(s=>s.c==='MK007')||STATIONS[0];
 
@@ -445,7 +456,7 @@ function renderCards(){
   $('cards').innerHTML=PK.map(pk=>{const p=c[pk.id];const items=(p.items||[]).filter(i=>(+i.qty||0)>0||(i.item||i.partner));
     const r=calc(p);const disc=(p.disc||[]).filter(d=>d.rest||d.desc||+d.val);
     const li=items.map(i=>{const k=i.kind||'prod';const nm=i.item||KLBL[k];const v=(+i.qty||0)*(+i.price||0);
-      return `<li><span class="nm"><span class="kdot" style="background:${KCOL[k]}"></span><span class="q">${fmt(+i.qty||0)} ×</span><span>${esc(nm)}${i.partner?` <span class="pt">· ${esc(i.partner)}</span>`:''}${k==='vch'||k==='aff'?` <span class="pt">· ${KLBL[k]}</span>`:''}</span></span><span class="vl"><span class="u">${sar(+i.price||0)} للواحد</span><b>${sar(v)}</b></span></li>`;}).join('')
+      return `<li><span class="nm"><span class="kdot" style="background:${KCOL[k]}"></span><span class="q">${fmt(+i.qty||0)} ×</span><span>${esc(nm)}${i.partner?` <span class="pt">· ${esc(i.partner)}</span>`:''}${k==='vch'||k==='aff'?` <span class="pt">· ${KLBL[k]}</span>`:''}</span></span><span class="vl"><span class="u"${+i.price?'':' style="color:var(--accent);font-weight:600"'}>${+i.price?sar(+i.price)+' للواحد':'بدون سعر، حدده في الحاسبة'}</span><b>${sar(v)}</b></span></li>`;}).join('')
       +disc.map(d=>`<li><span class="nm"><span class="kdot" style="background:var(--disc)"></span><span class="q">${fmt(+d.uses||0)} ×</span><span>خصم ${esc(d.desc||'')}${d.rest?` <span class="pt">· ${esc(d.rest)}</span>`:''}</span></span><span class="vl"><span class="u">${sar(+d.val||0)} للمرة</span><b>${sar((+d.uses||0)*(+d.val||0))}</b></span></li>`).join('');
     const compTot=items.reduce((a,i)=>a+(+i.qty||0)*(+i.price||0),0), discTot=disc.reduce((a,d)=>a+(+d.uses||0)*(+d.val||0),0);
     return `<article class="pcard">
