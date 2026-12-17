@@ -472,6 +472,10 @@ function renderCards(){
 }
 function showView(v){const cards=v!=='calc';$('cardsView').hidden=!cards;$('calcView').hidden=cards;try{localStorage.setItem('darbview',v)}catch(e){}
   if(cards){renderCards();}else{$('q').value='';fillSelect();renderAll();} window.scrollTo(0,0);}
+/* keep the cards and the calculator in sync across open tabs/windows of this page */
+window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{store=JSON.parse(e.newValue)||{}}catch(x){return}
+  if(!$('cardsView').hidden){renderCards();}else{const a=document.activeElement;if(!(a&&$('calcView').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))renderAll();}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||store}catch(x){} if(!$('cardsView').hidden)renderCards();});
 $('goCalc').addEventListener('click',()=>showView('calc'));
 $('goCards').addEventListener('click',()=>showView('cards'));
 let tt;function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200);}
