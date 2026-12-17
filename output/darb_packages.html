@@ -97,7 +97,7 @@ table.prod{min-width:540px}
 .cv-top h1{font-size:26px}
 .cv-stn{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
 .cv-stn label.f{min-width:260px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start;border-top:4px solid var(--accent)}
 .pcard h2{font-size:19px}
 .pcard .tgt{font-size:12px;color:var(--ink2)}
@@ -186,8 +186,7 @@ const STATIONS=[{"c":"MK007","n":"العمرة الجديدة","r":"مكة","v":
 const CATS=[['car','خدمات السيارات'],['rest','المطاعم'],['cafe','المقاهي'],['mkt','الماركت'],['oth','أخرى']];
 const PK=[
  {id:'ind',name:'باقة الأفراد',target:'السيارات الصغيرة',seg:'s',ad:'adS',def:{price:500,fuel:300}},
- {id:'big',name:'باقة الأفراد - سيارة كبيرة',target:'السيارات الكبيرة',seg:'f',ad:'adL',def:{price:500,fuel:300}},
- {id:'fam',name:'باقة العائلات',target:'السيارات العائلية الكبيرة',seg:'f',ad:'adF',def:{price:500,fuel:300}}
+ {id:'big',name:'باقة الأفراد - سيارة كبيرة',target:'السيارات الكبيرة',seg:'f',ad:'adL',def:{price:500,fuel:300}}
 ];
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const fmt2=n=>(Math.round(n*100)/100).toLocaleString('en-US');
@@ -199,7 +198,7 @@ const WASH_TYPES=['غسيل خارجي','غسيل داخلي','غسيل داخل
 let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
 /* gather stations saved under any key this page has used on this link, keeping the fuller copy of each station */
-function richness(c){if(!c||typeof c!=='object')return 0;let n=0;['ind','big','fam'].forEach(k=>{const p=c[k];if(!p)return;n+=(p.items||[]).length*3+(p.disc||[]).length*3+(p.desc?2:0)+((+p.price&&+p.price!==500)||(+p.fuel&&+p.fuel!==300)?1:0)+(+p.washN>0?3:0);});return n+((+c.adS||0)+(+c.adF||0)+(+c.adL||0)>0?1:0);}
+function richness(c){if(!c||typeof c!=='object')return 0;let n=0;['ind','big'].forEach(k=>{const p=c[k];if(!p)return;n+=(p.items||[]).length*3+(p.disc||[]).length*3+(p.desc?2:0)+((+p.price&&+p.price!==500)||(+p.fuel&&+p.fuel!==300)?1:0)+(+p.washN>0?3:0);});return n+((+c.adS||0)+(+c.adF||0)+(+c.adL||0)>0?1:0);}
 try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k===KEY||!/^darb-pkg/.test(k))continue;const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&typeof o==='object'){Object.keys(o).forEach(c=>{if(richness(o[c])>richness(store[c]))store[c]=o[c];});}}localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 
