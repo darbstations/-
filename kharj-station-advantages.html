@@ -1,0 +1,386 @@
+<title>مزايا محطة درب الخرج</title>
+<style>
+  :root{
+    --ground:#FBF6EF;
+    --surface:#FFFFFF;
+    --surface-2:#F4E9DB;
+    --ink:#332417;
+    --ink-2:#6B5744;
+    --ink-3:#9A8674;
+    --line:#E4D6C4;
+    --line-strong:#C7B49E;
+    --accent:#B44E05;
+    --accent-2:#E8760C;
+    --accent-wash:#FBE3C6;
+    --note:#8A5A52;
+    --note-wash:#F3E0DC;
+    --hero-ink:#FBF6EF;
+    --hero-bg:#2B1D12;
+    --shadow:0 1px 2px rgba(51,36,23,.06),0 10px 30px -14px rgba(51,36,23,.22);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#17110D;
+      --surface:#211812;
+      --surface-2:#2B2018;
+      --ink:#F4E9DB;
+      --ink-2:#C7B49E;
+      --ink-3:#9A8674;
+      --line:#382C22;
+      --line-strong:#4D3C30;
+      --accent:#F59A2E;
+      --accent-2:#E8760C;
+      --accent-wash:#3A2A18;
+      --note:#D69C91;
+      --note-wash:#33201F;
+      --hero-ink:#FBF6EF;
+      --hero-bg:#120C08;
+      --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -14px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#17110D;
+    --surface:#211812;
+    --surface-2:#2B2018;
+    --ink:#F4E9DB;
+    --ink-2:#C7B49E;
+    --ink-3:#9A8674;
+    --line:#382C22;
+    --line-strong:#4D3C30;
+    --accent:#F59A2E;
+    --accent-2:#E8760C;
+    --accent-wash:#3A2A18;
+    --note:#D69C91;
+    --note-wash:#33201F;
+    --hero-ink:#FBF6EF;
+    --hero-bg:#120C08;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -14px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Tahoma","Segoe UI","Noto Sans Arabic",system-ui,sans-serif;
+    font-size:16px;line-height:1.8;direction:rtl;text-align:right;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:940px;margin:0 auto;padding:0 0 72px}
+  h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance;font-weight:800}
+  p{margin:0}
+
+  /* hero */
+  .hero{
+    background:var(--hero-bg);color:var(--hero-ink);
+    padding:56px 40px 44px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset-inline-start:-80px;top:-80px;
+    width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,118,12,.22),transparent 68%);
+  }
+  .hero-in{position:relative;display:flex;flex-direction:column;gap:18px}
+  .brandrow{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:34px;height:34px;border-radius:7px;background:var(--accent-2);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none;
+  }
+  .brandrow b{font-size:.95rem;letter-spacing:.02em}
+  .kicker{font-size:.76rem;letter-spacing:.2em;color:var(--accent-2);font-weight:800}
+  .hero h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.015em}
+  .hero .sub{font-size:1.1rem;color:#D9C9B6;max-width:60ch}
+  .hero-stat{
+    margin-top:10px;display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    background:rgba(232,118,12,.14);border:1px solid rgba(232,118,12,.42);
+    padding:14px 22px;border-radius:3px;
+  }
+  .hero-stat .big{font-size:2.5rem;font-weight:800;color:var(--accent-2);line-height:1}
+  .hero-stat .lbl{font-size:1rem;color:#E6D6C4}
+
+  /* stat band */
+  .band{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;background:var(--line);border-block:1px solid var(--line);
+  }
+  .band div{background:var(--ground);padding:20px 18px;display:flex;flex-direction:column;gap:3px}
+  .band .v{font-size:1.5rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .band .k{font-size:.78rem;color:var(--ink-3);font-weight:700;letter-spacing:.04em}
+
+  .body{padding:0 40px}
+  section{margin-top:52px}
+  .shead{display:flex;flex-direction:column;gap:6px;margin-bottom:24px;
+    border-bottom:2px solid var(--accent);padding-bottom:12px}
+  .shead h2{font-size:1.4rem}
+  .shead p{font-size:.92rem;color:var(--ink-3)}
+
+  /* advantages */
+  ol.adv{list-style:none;margin:0;padding:0;counter-reset:a;display:flex;flex-direction:column;gap:2px}
+  ol.adv li{
+    counter-increment:a;background:var(--surface);border:1px solid var(--line);
+    padding:22px 24px;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;
+  }
+  ol.adv li+li{border-top:none}
+  ol.adv li::before{
+    content:counter(a,decimal);font-size:.95rem;font-weight:800;color:var(--accent);
+    border:1.5px solid var(--accent);border-radius:50%;width:38px;height:38px;
+    display:grid;place-items:center;margin-top:2px;font-variant-numeric:tabular-nums;
+  }
+  .adv-b{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .adv-b h3{font-size:1.06rem}
+  .adv-b p{font-size:.96rem;color:var(--ink-2)}
+  .src{
+    align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.05em;
+    color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);
+    padding:2px 9px;border-radius:2px;
+  }
+
+  /* neighbours */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .box{background:var(--surface);border:1px solid var(--line);padding:22px 24px;
+    display:flex;flex-direction:column;gap:12px}
+  .box h3{font-size:1rem;color:var(--accent)}
+  dl{margin:0;display:flex;flex-direction:column;gap:9px}
+  .dl-row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+    border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .dl-row:last-child{border-bottom:none;padding-bottom:0}
+  .dl-row dt{font-size:.93rem;color:var(--ink)}
+  .dl-row dd{margin:0;font-size:.93rem;font-weight:800;color:var(--accent);
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  ul.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  ul.pills li{font-size:.85rem;background:var(--accent-wash);color:var(--accent);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);padding:5px 12px;border-radius:2px}
+
+  /* cta */
+  .cta{margin-top:52px;background:var(--hero-bg);color:var(--hero-ink);
+    padding:40px;display:flex;flex-direction:column;gap:18px}
+  .cta h2{font-size:1.6rem}
+  .cta p{color:#D9C9B6;font-size:1rem}
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:4px}
+  .contacts a,.contacts span{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    padding:13px 16px;border-radius:3px;color:var(--hero-ink);text-decoration:none;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .contacts .k{font-size:.7rem;color:#B9A692;font-weight:700;letter-spacing:.06em}
+  .contacts .v{font-size:1rem;font-weight:800;direction:ltr;text-align:right;unicode-bidi:plaintext}
+
+  /* internal */
+  .internal{margin-top:46px;background:var(--note-wash);border:1px dashed var(--note);
+    padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+  .internal h2{font-size:1.02rem;color:var(--note)}
+  .internal ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:7px}
+  .internal li{font-size:.9rem;color:var(--ink)}
+  .internal li::marker{color:var(--note)}
+
+  footer{margin-top:34px;padding:0 40px;font-size:.78rem;color:var(--ink-3);
+    display:flex;flex-direction:column;gap:5px}
+
+  @media (max-width:640px){
+    .hero{padding:40px 20px 34px}
+    .body,footer{padding-inline:20px}
+    .cta{padding:30px 22px}
+    ol.adv li{grid-template-columns:34px 1fr;gap:13px;padding:18px}
+    ol.adv li::before{width:30px;height:30px;font-size:.85rem}
+  }
+  @media print{
+    body{background:#fff}
+    .internal{display:none}
+    section{break-inside:avoid}
+  }
+</style>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="brandrow"><span class="mark">د</span><b>درب للمحطات</b></div>
+      <div class="kicker">فرصة تأجير · الخرج</div>
+      <h1>محطة درب — الخرج</h1>
+      <p class="sub">
+        على طريق الرياض، حي الناصفة — الخزامى. محطة مشغّلة بالكامل، بتشكيلة علامات قائمة،
+        ومساحتها التجارية ما زالت متاحة.
+      </p>
+      <div class="hero-stat">
+        <span class="big">٦</span>
+        <span class="lbl">وحدات شاغرة من أصل ٧ — في موقع يعمل ويحقق تقييم ٥٫٠</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="band">
+    <div><span class="v">٧٬٩٠٥ م²</span><span class="k">مساحة المحطة</span></div>
+    <div><span class="v">٥٫٠ ⭐</span><span class="k">تقييم جوجل · ٩٧٩ مراجعة</span></div>
+    <div><span class="v">٤</span><span class="k">وحدات درايف ثرو</span></div>
+    <div><span class="v">٢٤ ساعة</span><span class="k">تعمل طوال الأسبوع</span></div>
+  </div>
+
+  <div class="body">
+
+    <section>
+      <div class="shead">
+        <h2>لماذا هذا الموقع</h2>
+        <p>مرتّبة من الأقوى. كل ميزة مذكور مصدرها.</p>
+      </div>
+
+      <ol class="adv">
+        <li>
+          <div class="adv-b">
+            <span class="src">خريطة الوحدات</span>
+            <h3>موقع مُجرَّب… ومساحته متاحة</h3>
+            <p>
+              ست وحدات شاغرة مقابل واحدة مؤجرة، داخل محطة تعمل فعلًا وتجاورها علامات عالمية.
+              المستأجر هنا لا يُطلب منه أن يجازف في موقع فارغ، بل أن ينضم إلى موقع أثبت نفسه —
+              وأن يختار وحدته قبل أن تُحجز البقية.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="adv-b">
+            <span class="src">تقييمات جوجل</span>
+            <h3>تقييم ٥٫٠ من ٥ — الأعلى في شبكة درب</h3>
+            <p>
+              ٩٧٩ تقييمًا، ارتفعت من ٨٩١ خلال شهرين — أي أن الموقع في صعود لا في استقرار.
+              واللافت أن العملاء يذكرون موظفي المحطة <strong>بالاسم</strong>: تكرر اسم «موسى» في
+              ١٢٣ تقييمًا و«شاهين» في ١٦. سمعة خدمة مبنية فعلًا، لا دعوى تسويقية.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="adv-b">
+            <span class="src">الفيديو التعريفي</span>
+            <h3>طريق الرياض — جمهوران لا جمهور واحد</h3>
+            <p>
+              الموقع على المحور الذي يربط الخرج بالرياض، فيجمع بين المسافرين بين المدينتين
+              وسكان الأحياء الملاصقة. الأول حركة عبور، والثاني تردّد يومي —
+              فلا يعتمد الإيراد على مصدر واحد ولا على ساعة واحدة من اليوم.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="adv-b">
+            <span class="src">سجلات درب</span>
+            <h3>أربع وحدات درايف ثرو — الأعلى في المحفظة</h3>
+            <p>
+              وهو المنتج الأكثر طلبًا من سلاسل القهوة والوجبات السريعة، والأصعب توفيرًا
+              في المواقع القائمة. أربع وحدات في موقع واحد وضعٌ نادر.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="adv-b">
+            <span class="src">الفيديو التعريفي</span>
+            <h3>جامعة الأمير سطام على ٧ دقائق</h3>
+            <p>
+              قاعدة طلابية تعني تدفقًا متكررًا طوال العام الدراسي، لا ذروة موسمية.
+              ويجاور الموقع كذلك برج الخرج، أشهر معالم المحافظة، على بعد دقائق.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="adv-b">
+            <span class="src">مسح الخرائط</span>
+            <h3>علامات قائمة تصنع حركة متبادلة</h3>
+            <p>
+              دجاج كنتاكي ودانكن وريشيو للقهوة المختصة وغيرها تعمل داخل الموقع.
+              زائر أيٍّ منها زائر محتمل لوحدتك — وهذه حركة لا تحتاج إلى إنفاق تسويقي لصناعتها.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="adv-b">
+            <span class="src">الفيديو التعريفي</span>
+            <h3>غسيل سيارات آلي يعمل ٢٤ ساعة</h3>
+            <p>
+              خدمة تصنع عادة زيارة أسبوعية منتظمة بدل زيارة عابرة،
+              وتطيل مدة بقاء العميل داخل المحطة — وهو ما يخدم المطاعم والمقاهي مباشرة.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="shead">
+        <h2>النطاق المحيط</h2>
+        <p>مسافات مقيسة فعليًا من إحداثي المحطة.</p>
+      </div>
+      <div class="grid2">
+        <div class="box">
+          <h3>مولّدات الحركة</h3>
+          <dl>
+            <div class="dl-row"><dt>مركز شبنان التجاري</dt><dd>٠٫٢١ كم</dd></div>
+            <div class="dl-row"><dt>جامعة الأمير سطام</dt><dd>٧ دقائق</dd></div>
+            <div class="dl-row"><dt>بنده</dt><dd>٤٫٥٤ كم</dd></div>
+            <div class="dl-row"><dt>هايبر الوفاء الخرج</dt><dd>٤٫٧٩ كم</dd></div>
+            <div class="dl-row"><dt>ذا زون الخرج</dt><dd>٤٫٨٩ كم</dd></div>
+          </dl>
+        </div>
+        <div class="box">
+          <h3>العلامات العاملة في الموقع</h3>
+          <ul class="pills">
+            <li>دجاج كنتاكي KFC</li>
+            <li>دانكن DUNKIN'</li>
+            <li>ريشيو RATIO</li>
+            <li>ليدر اكسبريس</li>
+            <li>فرش واي</li>
+            <li>واش واي</li>
+            <li>Wooden</li>
+            <li>24</li>
+          </ul>
+          <p style="font-size:.88rem;color:var(--ink-3)">
+            وعلى المحور نفسه: هاف مليون ½M · برجر كنج · كيان · تيم هورتنز.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="body">
+    <div class="cta">
+      <h2>للتأجير والاستثمار</h2>
+      <p>اختر وحدتك قبل أن تُحجز البقية — وفريق درب جاهز لترتيب زيارة للموقع.</p>
+      <div class="contacts">
+        <a href="tel:+966536008383"><span class="k">جوال التأجير</span><span class="v">053 600 8383</span></a>
+        <a href="mailto:DarbREM@Darbstations.com.sa"><span class="k">البريد</span><span class="v">DarbREM@Darbstations.com.sa</span></a>
+        <a href="tel:920005804"><span class="k">خدمة العملاء</span><span class="v">920 005 804</span></a>
+        <a href="https://www.darbstations.com.sa"><span class="k">الموقع</span><span class="v">darbstations.com.sa</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <aside class="internal">
+      <h2>ملاحظات داخلية — احذف هذا القسم قبل الإرسال</h2>
+      <ul>
+        <li>
+          <strong>رقم الحركة لم يُدرج عمدًا.</strong> الفيديو يعرض «٤٢٠٠ سيارة في الدقيقة» وهو مستحيل
+          فيزيائيًا (يعادل ٢٥٢٬٠٠٠ مركبة/ساعة، أي نحو ٢٢ ضعف طاقة الطريق). لو ثبت أنه بالساعة
+          فالحركة ≈ ٤٦٬٧٠٠ مركبة/يوم. يُدرج بعد تأكيد الوحدة ووقت العدّ.
+        </li>
+        <li>
+          <strong>أقرب منافس: محطة الدريس على ٣٤٠ مترًا</strong> (ثم المها ٠٫٨٠ كم والسالمية ٠٫٩٨ كم).
+          لا تُبنى الحجة على ندرة الوقود في النطاق، بل على التشكيلة والدرايف ثرو — وهو ما فعلته هذه الصفحة.
+        </li>
+        <li>
+          <strong>ثبّت قائمة المستأجرين قبل الإرسال.</strong> «ريزينج كينز» رُصدت في أغسطس على بُعد ٦٠ م
+          ولا تظهر في الفيديو، و«فرش واي» تظهر في الفيديو ولا تظهر في ملف الإكسل.
+        </li>
+        <li>
+          <strong>عدد الشواغر (٦ مقابل ١)</strong> مقروء من شارات الفيديو. أكّده من سجل التأجير قبل العرض.
+        </li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    <p>المسافات محسوبة بمعادلة Haversine من إحداثي المحطة. التقييمات وعدد المراجعات من خرائط جوجل. المساحة وحالة الوحدات من الفيديو التعريفي لدرب.</p>
+  </footer>
+
+</div>
