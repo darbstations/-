@@ -1,6 +1,17 @@
+const fs=require('fs'),path=require('path');
+function findChrome(){
+  const root='/opt/pw-browsers';
+  for(const d of fs.readdirSync(root).filter(x=>x.startsWith('chromium')).sort().reverse()){
+    for(const sub of ['chrome-linux64/chrome','chrome-linux/chrome','chrome-linux/headless_shell']){
+      const p=path.join(root,d,sub);
+      if(fs.existsSync(p)) return p;
+    }
+  }
+  throw new Error('no chromium found under '+root);
+}
 const {chromium} = require('playwright-core');
 (async () => {
-  const b = await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  const b = await chromium.launch({executablePath:findChrome(),
     args:['--no-sandbox','--disable-dev-shm-usage','--font-render-hinting=none']});
   const p = await b.newPage();
   await p.goto('file://' + process.cwd() + '/' + process.argv[2], {waitUntil:'networkidle'});
