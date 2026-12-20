@@ -20,40 +20,22 @@
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-      --ground:#17110D;
-      --surface:#211812;
-      --surface-2:#2B2018;
-      --ink:#F4E9DB;
-      --ink-2:#C7B49E;
-      --ink-3:#9A8674;
-      --line:#382C22;
-      --line-strong:#4D3C30;
-      --accent:#F59A2E;
-      --accent-2:#E8760C;
-      --accent-wash:#3A2A18;
-      --note:#D69C91;
-      --note-wash:#33201F;
-      --hero-ink:#FBF6EF;
-      --hero-bg:#120C08;
+      --ground:#17110D;--surface:#211812;--surface-2:#2B2018;
+      --ink:#F4E9DB;--ink-2:#C7B49E;--ink-3:#9A8674;
+      --line:#382C22;--line-strong:#4D3C30;
+      --accent:#F59A2E;--accent-2:#E8760C;--accent-wash:#3A2A18;
+      --note:#D69C91;--note-wash:#33201F;
+      --hero-ink:#FBF6EF;--hero-bg:#120C08;
       --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -14px rgba(0,0,0,.8);
     }
   }
   :root[data-theme="dark"]{
-    --ground:#17110D;
-    --surface:#211812;
-    --surface-2:#2B2018;
-    --ink:#F4E9DB;
-    --ink-2:#C7B49E;
-    --ink-3:#9A8674;
-    --line:#382C22;
-    --line-strong:#4D3C30;
-    --accent:#F59A2E;
-    --accent-2:#E8760C;
-    --accent-wash:#3A2A18;
-    --note:#D69C91;
-    --note-wash:#33201F;
-    --hero-ink:#FBF6EF;
-    --hero-bg:#120C08;
+    --ground:#17110D;--surface:#211812;--surface-2:#2B2018;
+    --ink:#F4E9DB;--ink-2:#C7B49E;--ink-3:#9A8674;
+    --line:#382C22;--line-strong:#4D3C30;
+    --accent:#F59A2E;--accent-2:#E8760C;--accent-wash:#3A2A18;
+    --note:#D69C91;--note-wash:#33201F;
+    --hero-ink:#FBF6EF;--hero-bg:#120C08;
     --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -14px rgba(0,0,0,.8);
   }
 
@@ -68,41 +50,26 @@
   h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance;font-weight:800}
   p{margin:0}
 
-  /* hero */
-  .hero{
-    background:var(--hero-bg);color:var(--hero-ink);
-    padding:56px 40px 44px;position:relative;overflow:hidden;
-  }
-  .hero::after{
-    content:"";position:absolute;inset-inline-start:-80px;top:-80px;
-    width:340px;height:340px;border-radius:50%;
-    background:radial-gradient(circle,rgba(232,118,12,.22),transparent 68%);
-  }
+  .hero{background:var(--hero-bg);color:var(--hero-ink);padding:56px 40px 44px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset-inline-start:-80px;top:-80px;width:340px;height:340px;
+    border-radius:50%;background:radial-gradient(circle,rgba(232,118,12,.22),transparent 68%)}
   .hero-in{position:relative;display:flex;flex-direction:column;gap:18px}
   .brandrow{display:flex;align-items:center;gap:12px}
-  .mark{
-    width:34px;height:34px;border-radius:7px;background:var(--accent-2);
-    display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none;
-  }
+  .mark{width:34px;height:34px;border-radius:7px;background:var(--accent-2);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none}
   .brandrow b{font-size:.95rem;letter-spacing:.02em}
   .kicker{font-size:.76rem;letter-spacing:.2em;color:var(--accent-2);font-weight:800}
   .hero h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.015em}
   .hero .sub{font-size:1.1rem;color:#D9C9B6;max-width:60ch}
-  .hero-stat{
-    margin-top:10px;display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;
-    background:rgba(232,118,12,.14);border:1px solid rgba(232,118,12,.42);
-    padding:14px 22px;border-radius:3px;
-  }
+  .hero-stat{margin-top:10px;display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    background:rgba(232,118,12,.14);border:1px solid rgba(232,118,12,.42);padding:14px 22px;border-radius:3px}
   .hero-stat .big{font-size:2.5rem;font-weight:800;color:var(--accent-2);line-height:1}
   .hero-stat .lbl{font-size:1rem;color:#E6D6C4}
 
-  /* stat band */
-  .band{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:1px;background:var(--line);border-block:1px solid var(--line);
-  }
+  .band{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;background:var(--line);border-block:1px solid var(--line)}
   .band div{background:var(--ground);padding:20px 18px;display:flex;flex-direction:column;gap:3px}
-  .band .v{font-size:1.5rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .band .v{font-size:1.45rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
   .band .k{font-size:.78rem;color:var(--ink-3);font-weight:700;letter-spacing:.04em}
 
   .body{padding:0 40px}
@@ -112,28 +79,19 @@
   .shead h2{font-size:1.4rem}
   .shead p{font-size:.92rem;color:var(--ink-3)}
 
-  /* advantages */
   ol.adv{list-style:none;margin:0;padding:0;counter-reset:a;display:flex;flex-direction:column;gap:2px}
-  ol.adv li{
-    counter-increment:a;background:var(--surface);border:1px solid var(--line);
-    padding:22px 24px;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;
-  }
+  ol.adv li{counter-increment:a;background:var(--surface);border:1px solid var(--line);
+    padding:22px 24px;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}
   ol.adv li+li{border-top:none}
-  ol.adv li::before{
-    content:counter(a,decimal);font-size:.95rem;font-weight:800;color:var(--accent);
+  ol.adv li::before{content:counter(a,decimal);font-size:.95rem;font-weight:800;color:var(--accent);
     border:1.5px solid var(--accent);border-radius:50%;width:38px;height:38px;
-    display:grid;place-items:center;margin-top:2px;font-variant-numeric:tabular-nums;
-  }
+    display:grid;place-items:center;margin-top:2px;font-variant-numeric:tabular-nums}
   .adv-b{display:flex;flex-direction:column;gap:7px;min-width:0}
   .adv-b h3{font-size:1.06rem}
   .adv-b p{font-size:.96rem;color:var(--ink-2)}
-  .src{
-    align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.05em;
-    color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);
-    padding:2px 9px;border-radius:2px;
-  }
+  .src{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.05em;
+    color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);padding:2px 9px;border-radius:2px}
 
-  /* neighbours */
   .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
   .box{background:var(--surface);border:1px solid var(--line);padding:22px 24px;
     display:flex;flex-direction:column;gap:12px}
@@ -149,22 +107,33 @@
   ul.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
   ul.pills li{font-size:.85rem;background:var(--accent-wash);color:var(--accent);
     border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);padding:5px 12px;border-radius:2px}
+  ul.pills li.k{background:transparent;color:var(--ink-2);border-color:var(--line-strong)}
 
-  /* cta */
-  .cta{margin-top:52px;background:var(--hero-bg);color:var(--hero-ink);
-    padding:40px;display:flex;flex-direction:column;gap:18px}
+  /* video quotes */
+  .quotes{display:flex;flex-direction:column;gap:14px}
+  .q{background:var(--surface);border:1px solid var(--line);
+    border-inline-start:3px solid var(--accent-2);padding:18px 22px;
+    display:flex;flex-direction:column;gap:5px}
+  .q .t{font-size:1.02rem;font-weight:800;color:var(--ink)}
+  .q .n{font-size:.88rem;color:var(--ink-3)}
+  .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:6px}
+  .u{border:1px solid var(--line-strong);border-radius:2px;padding:12px 8px;text-align:center;
+    font-size:.85rem;font-weight:800;color:var(--ink-3);background:var(--ground)}
+  .u.leased{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .cta{margin-top:52px;background:var(--hero-bg);color:var(--hero-ink);padding:40px;
+    display:flex;flex-direction:column;gap:18px}
   .cta h2{font-size:1.6rem}
   .cta p{color:#D9C9B6;font-size:1rem}
   .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:4px}
-  .contacts a,.contacts span{
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  .contacts a,.contacts span.c{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
     padding:13px 16px;border-radius:3px;color:var(--hero-ink);text-decoration:none;
-    display:flex;flex-direction:column;gap:2px;
-  }
+    display:flex;flex-direction:column;gap:2px}
   .contacts .k{font-size:.7rem;color:#B9A692;font-weight:700;letter-spacing:.06em}
   .contacts .v{font-size:1rem;font-weight:800;direction:ltr;text-align:right;unicode-bidi:plaintext}
+  .lic{font-size:.8rem;color:#B9A692;margin-top:6px}
+  .social{font-size:.85rem;color:#D9C9B6}
 
-  /* internal */
   .internal{margin-top:46px;background:var(--note-wash);border:1px dashed var(--note);
     padding:24px 26px;display:flex;flex-direction:column;gap:10px}
   .internal h2{font-size:1.02rem;color:var(--note)}
@@ -193,12 +162,12 @@
 
   <header class="hero">
     <div class="hero-in">
-      <div class="brandrow"><span class="mark">د</span><b>درب للمحطات</b></div>
-      <div class="kicker">فرصة تأجير · الخرج</div>
+      <div class="brandrow"><span class="mark">د</span><b>درب للمحطات · DarbStations</b></div>
+      <div class="kicker">للتأجير والاستثمار · الخرج</div>
       <h1>محطة درب — الخرج</h1>
       <p class="sub">
-        على طريق الرياض، حي الناصفة — الخزامى. محطة مشغّلة بالكامل، بتشكيلة علامات قائمة،
-        ومساحتها التجارية ما زالت متاحة.
+        طريق الرياض — حي الناصفة، الخزامى. من أهم الطرق الحيوية التي تخدم المتنقلين بين الخرج والرياض.
+        محطة مشغّلة بتشكيلة علامات قائمة، ومساحتها التجارية ما زالت متاحة.
       </p>
       <div class="hero-stat">
         <span class="big">٦</span>
@@ -209,12 +178,62 @@
 
   <div class="band">
     <div><span class="v">٧٬٩٠٥ م²</span><span class="k">مساحة المحطة</span></div>
+    <div><span class="v">٤٢٠٠</span><span class="k">متوسط السيارات المارة / الدقيقة</span></div>
     <div><span class="v">٥٫٠ ⭐</span><span class="k">تقييم جوجل · ٩٧٩ مراجعة</span></div>
     <div><span class="v">٤</span><span class="k">وحدات درايف ثرو</span></div>
     <div><span class="v">٢٤ ساعة</span><span class="k">تعمل طوال الأسبوع</span></div>
   </div>
 
   <div class="body">
+
+    <section>
+      <div class="shead">
+        <h2>ما يقوله الموقع</h2>
+        <p>كما ورد في الفيديو التعريفي للمحطة.</p>
+      </div>
+      <div class="quotes">
+        <div class="q">
+          <span class="t">«من أهم الطرق الحيوية الذي يخدم المتنقلين بين الخرج والرياض»</span>
+          <span class="n">الموقع على طريق الرياض مباشرة، في حي الناصفة.</span>
+        </div>
+        <div class="q">
+          <span class="t">«متوسط عدد السيارات المارة ٤٢٠٠ سيارة في الدقيقة»</span>
+          <span class="n">الرقم كما عرضه الفيديو التعريفي.</span>
+        </div>
+        <div class="q">
+          <span class="t">«مساحة المحطة ٧٩٠٥ م²»</span>
+          <span class="n">واجهة طويلة على الطريق، تتيح صفًّا مباشرًا من الوحدات ومواقف واسعة.</span>
+        </div>
+        <div class="q">
+          <span class="t">«برج الخرج — دقائق من المشروع، وأشهر معلم في الخرج»</span>
+          <span class="n">أبرز معالم المحافظة على بعد دقائق من الموقع.</span>
+        </div>
+        <div class="q">
+          <span class="t">«يبعد المشروع عن جامعة الأمير سطام ٧ دقائق»</span>
+          <span class="n">قاعدة طلابية تعني تدفقًا متكررًا طوال العام الدراسي.</span>
+        </div>
+        <div class="q">
+          <span class="t">«بجانب المشروع مقاهي ومطاعم عالمية ومشهورة»</span>
+          <span class="n">هاف مليون ½M · برجر كنج · كيان KYAN · تيم هورتنز.</span>
+        </div>
+        <div class="q">
+          <span class="t">«غسيل سيارات آلي»</span>
+          <span class="n">واش واي WASH WAY — غسيل السيارات الآلي ٢٤ ساعة، «غسلة معدنها سعودي»، بشارة صناعة سعودية.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shead">
+        <h2>حالة الوحدات</h2>
+        <p>كما عرضها الفيديو: ست وحدات شاغرة مقابل واحدة مؤجرة.</p>
+      </div>
+      <div class="units">
+        <div class="u">شاغر</div><div class="u">شاغر</div><div class="u">شاغر</div>
+        <div class="u leased">مؤجر</div>
+        <div class="u">شاغر</div><div class="u">شاغر</div><div class="u">شاغر</div>
+      </div>
+    </section>
 
     <section>
       <div class="shead">
@@ -234,7 +253,6 @@
             </p>
           </div>
         </li>
-
         <li>
           <div class="adv-b">
             <span class="src">تقييمات جوجل</span>
@@ -246,19 +264,17 @@
             </p>
           </div>
         </li>
-
         <li>
           <div class="adv-b">
             <span class="src">الفيديو التعريفي</span>
             <h3>طريق الرياض — جمهوران لا جمهور واحد</h3>
             <p>
               الموقع على المحور الذي يربط الخرج بالرياض، فيجمع بين المسافرين بين المدينتين
-              وسكان الأحياء الملاصقة. الأول حركة عبور، والثاني تردّد يومي —
+              وسكان حي الناصفة والأحياء الملاصقة. الأول حركة عبور، والثاني تردّد يومي —
               فلا يعتمد الإيراد على مصدر واحد ولا على ساعة واحدة من اليوم.
             </p>
           </div>
         </li>
-
         <li>
           <div class="adv-b">
             <span class="src">سجلات درب</span>
@@ -269,36 +285,33 @@
             </p>
           </div>
         </li>
-
         <li>
           <div class="adv-b">
             <span class="src">الفيديو التعريفي</span>
-            <h3>جامعة الأمير سطام على ٧ دقائق</h3>
+            <h3>معالم ومولّدات حركة على بعد دقائق</h3>
             <p>
-              قاعدة طلابية تعني تدفقًا متكررًا طوال العام الدراسي، لا ذروة موسمية.
-              ويجاور الموقع كذلك برج الخرج، أشهر معالم المحافظة، على بعد دقائق.
+              برج الخرج، أشهر معالم المحافظة، على بعد دقائق من المشروع.
+              وجامعة الأمير سطام على سبع دقائق — قاعدة طلابية تعني تدفقًا متكررًا طوال العام.
             </p>
           </div>
         </li>
-
         <li>
           <div class="adv-b">
             <span class="src">مسح الخرائط</span>
             <h3>علامات قائمة تصنع حركة متبادلة</h3>
             <p>
-              دجاج كنتاكي ودانكن وريشيو للقهوة المختصة وغيرها تعمل داخل الموقع.
+              دجاج كنتاكي ودانكن وريشيو للقهوة المختصة وليدر اكسبريس وفرش واي وغيرها تعمل داخل الموقع.
               زائر أيٍّ منها زائر محتمل لوحدتك — وهذه حركة لا تحتاج إلى إنفاق تسويقي لصناعتها.
             </p>
           </div>
         </li>
-
         <li>
           <div class="adv-b">
             <span class="src">الفيديو التعريفي</span>
             <h3>غسيل سيارات آلي يعمل ٢٤ ساعة</h3>
             <p>
-              خدمة تصنع عادة زيارة أسبوعية منتظمة بدل زيارة عابرة،
-              وتطيل مدة بقاء العميل داخل المحطة — وهو ما يخدم المطاعم والمقاهي مباشرة.
+              واش واي، بغسلة «معدنها سعودي» وبشارة صناعة سعودية. خدمة تصنع عادة زيارة أسبوعية
+              منتظمة بدل زيارة عابرة، وتطيل مدة بقاء العميل داخل المحطة — وهو ما يخدم المطاعم والمقاهي مباشرة.
             </p>
           </div>
         </li>
@@ -315,6 +328,7 @@
           <h3>مولّدات الحركة</h3>
           <dl>
             <div class="dl-row"><dt>مركز شبنان التجاري</dt><dd>٠٫٢١ كم</dd></div>
+            <div class="dl-row"><dt>برج الخرج</dt><dd>دقائق</dd></div>
             <div class="dl-row"><dt>جامعة الأمير سطام</dt><dd>٧ دقائق</dd></div>
             <div class="dl-row"><dt>بنده</dt><dd>٤٫٥٤ كم</dd></div>
             <div class="dl-row"><dt>هايبر الوفاء الخرج</dt><dd>٤٫٧٩ كم</dd></div>
@@ -328,14 +342,18 @@
             <li>دانكن DUNKIN'</li>
             <li>ريشيو RATIO</li>
             <li>ليدر اكسبريس</li>
-            <li>فرش واي</li>
-            <li>واش واي</li>
+            <li>فرش واي FRESHWAY</li>
+            <li>واش واي WASH WAY</li>
             <li>Wooden</li>
             <li>24</li>
           </ul>
-          <p style="font-size:.88rem;color:var(--ink-3)">
-            وعلى المحور نفسه: هاف مليون ½M · برجر كنج · كيان · تيم هورتنز.
-          </p>
+          <h3 style="margin-top:6px">وعلى المحور نفسه</h3>
+          <ul class="pills">
+            <li class="k">هاف مليون ½M</li>
+            <li class="k">برجر كنج</li>
+            <li class="k">كيان KYAN</li>
+            <li class="k">تيم هورتنز</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -344,14 +362,17 @@
 
   <div class="body">
     <div class="cta">
-      <h2>للتأجير والاستثمار</h2>
+      <h2>للتأجير و الاستثمار</h2>
       <p>اختر وحدتك قبل أن تُحجز البقية — وفريق درب جاهز لترتيب زيارة للموقع.</p>
       <div class="contacts">
         <a href="tel:+966536008383"><span class="k">جوال التأجير</span><span class="v">053 600 8383</span></a>
         <a href="mailto:DarbREM@Darbstations.com.sa"><span class="k">البريد</span><span class="v">DarbREM@Darbstations.com.sa</span></a>
         <a href="tel:920005804"><span class="k">خدمة العملاء</span><span class="v">920 005 804</span></a>
-        <a href="https://www.darbstations.com.sa"><span class="k">الموقع</span><span class="v">darbstations.com.sa</span></a>
+        <a href="tel:8003030100"><span class="k">الرقم المجاني</span><span class="v">800 303 0100</span></a>
+        <a href="https://www.darbstations.com.sa"><span class="k">الموقع الإلكتروني</span><span class="v">www.darbstations.com.sa</span></a>
       </div>
+      <p class="social">تابعونا: DarbStations — تيك توك · إكس · إنستغرام · سناب شات · يوتيوب · لينكدإن</p>
+      <p class="lic">ترخيص رقم 1100278271</p>
     </div>
   </div>
 
@@ -360,13 +381,13 @@
       <h2>ملاحظات داخلية — احذف هذا القسم قبل الإرسال</h2>
       <ul>
         <li>
-          <strong>رقم الحركة لم يُدرج عمدًا.</strong> الفيديو يعرض «٤٢٠٠ سيارة في الدقيقة» وهو مستحيل
-          فيزيائيًا (يعادل ٢٥٢٬٠٠٠ مركبة/ساعة، أي نحو ٢٢ ضعف طاقة الطريق). لو ثبت أنه بالساعة
-          فالحركة ≈ ٤٦٬٧٠٠ مركبة/يوم. يُدرج بعد تأكيد الوحدة ووقت العدّ.
+          <strong>رقم «٤٢٠٠ سيارة في الدقيقة» مُدرج كما ورد في الفيديو بناءً على توجيهكم.</strong>
+          للعلم فقط: الرقم يعادل ٢٥٢٬٠٠٠ مركبة في الساعة، أي نحو ٢٢ ضعف طاقة طريق بثلاثة مسارات لكل اتجاه.
+          لو كان المقصود «في الساعة» فالحركة ≈ ٤٦٬٧٠٠ مركبة/يوم. القرار قراركم، والتعديل جاهز متى أردتم.
         </li>
         <li>
           <strong>أقرب منافس: محطة الدريس على ٣٤٠ مترًا</strong> (ثم المها ٠٫٨٠ كم والسالمية ٠٫٩٨ كم).
-          لا تُبنى الحجة على ندرة الوقود في النطاق، بل على التشكيلة والدرايف ثرو — وهو ما فعلته هذه الصفحة.
+          لذلك بُنيت الحجة على التشكيلة والدرايف ثرو لا على ندرة الوقود في النطاق.
         </li>
         <li>
           <strong>ثبّت قائمة المستأجرين قبل الإرسال.</strong> «ريزينج كينز» رُصدت في أغسطس على بُعد ٦٠ م
@@ -375,12 +396,15 @@
         <li>
           <strong>عدد الشواغر (٦ مقابل ١)</strong> مقروء من شارات الفيديو. أكّده من سجل التأجير قبل العرض.
         </li>
+        <li>
+          <strong>رقم ١٤٧١</strong> الذي يظهر لحظةً في الفيديو هو عدّاد متحرك يصعد حتى ٧٩٠٥، وليس قيمة مستقلة.
+        </li>
       </ul>
     </aside>
   </div>
 
   <footer>
-    <p>المسافات محسوبة بمعادلة Haversine من إحداثي المحطة. التقييمات وعدد المراجعات من خرائط جوجل. المساحة وحالة الوحدات من الفيديو التعريفي لدرب.</p>
+    <p>مساحة المحطة وحالة الوحدات وعدد السيارات والمعالم القريبة: من الفيديو التعريفي لدرب. التقييمات وعدد المراجعات من خرائط جوجل. المسافات محسوبة بمعادلة Haversine من إحداثي المحطة.</p>
   </footer>
 
 </div>
